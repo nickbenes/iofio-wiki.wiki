@@ -67,7 +67,7 @@ iTunes recommends that certain additional elements be included in the feed under
 | itunes:isClosedCaptioned | Should be used with a "yes" value for a video podcast episode with embedded closed captioning |  |
 | itunes:order | Can be used to override the default ordering of episodes on iTunes. Smaller order numbers come first, and pubDate will be used to sort in case of conflict. | "1" |
 | itunes:complete | Can be included and populated with "yes" to indicate that a podcast has been completed and no further episodes will be posted. |  |
-| itunes:new-feed-url | Allows you to change the URL where the RSS podcast feed is located. After adding the tag to your old feed, you should maintain the old feed for 48 hrs before retiring it. | `<itunes:new-feed-url>http://newlocation.com/example.rss</itunes:new-feed-url>` |
+| itunes:new-feed-url | Allows you to change the URL where the RSS podcast feed is located. After adding the tag to your old feed, you should maintain the old feed for 48 hrs before retiring it. | `<itunes:new-feed-url> http:// newlocation.com/ example.rss </itunes:new-feed-url>` |
 | itunes:owner | Information for the owner of the podcast, to be used for administrative communications. |  |
 | itunes:subtitle | Displayed in the Description column in iTunes. Choose one that is only a few words long. |  |
 | itunes:summary | Shown on the iTunes Store page for the podcast, and in a separate window if the information icon in the Description column is clicked. Can be up to 4000 characters. |  |
