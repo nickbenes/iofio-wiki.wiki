@@ -7,7 +7,7 @@ GET https://itunes.apple.com/search?media=podcast&term=<search_term_goes_here>, 
 | Result Key | Description | Returned | Return Values | Examples |
 |------------|-------------|----------|---------------|----------|
 | wrapperType | The name of the object returned by the search request. | Y | track, collection, artist | For example: track. |
-| \*explicitness | The Recording Industry Association of America (RIAA) parental advisory for the content returned by the search request. For more information, see http://itunes.apple.com/WebObjects/MZStore.woa/wa/parentalAdvisory. | Y | explicit (explicit lyrics, possibly explicit album cover), cleaned (explicit lyrics "bleeped out"), notExplicit (no explicit lyrics) | For example: "trackExplicitness":"notExplicit". |
+| \*explicitness | The Recording Industry Association of America (RIAA) parental advisory for the content returned by the search request. For more information, click [here](http://itunes.apple.com/WebObjects/MZStore.woa/wa/parentalAdvisory). | Y | explicit (explicit lyrics, possibly explicit album cover), cleaned (explicit lyrics "bleeped out"), notExplicit (no explicit lyrics) | For example: "trackExplicitness":"notExplicit". |
 | kind | The kind of content returned by the search request. | Y | book, album, coached-audio, feature-movie, interactive- booklet, music-video, pdf podcast, podcast-episode, software-package, song, tv- episode, artist | For example: song. |
 | trackName | The name of the track, song, video, TV episode, and so on returned by the search request. | Y | <string> | For example: "Banana Pancakes". |
 | artistName | The name of the artist returned by the search request. | Y | <string> | For example: "Jack Johnson". |
