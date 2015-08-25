@@ -5,6 +5,13 @@ An RSS "feed" is an XML document with a certain [specification](http://cyber.law
 <rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
   <channel>
     ...
+    <item>
+      ...
+    </item>
+    <item>
+      ...
+    </item>
+    ...
   </channel>
 </rss>
 ```
@@ -58,17 +65,57 @@ iTunes recommends that certain additional elements be included in the feed under
 
 | Element | Description | Example |
 |---------|-------------|---------|
+| itunes:author | Populates the "Artist" column in iTunes. If not present, Artist defaults to \<author\> and then \<managingEditor\> | DevChat.tv |
+| itunes:block | If this tag is present and populated with the "yes" value, then the podcast or episode will not appear in iTunes | yes |
+| itunes:category | Used to specify browsing category. You must also define a subcategory if one is available within your category. | `<itunes:category text="Education"> <itunes:category text="Training" /> </itunes:category>` |
+| itunes:image | Points to the artwork for your podcast, via the URL specified in the \<a href\> attribute. | `<itunes:image href="https:// s3.amazonaws.com/ devchat.tv/ javascript_jabber_thumb.jpg" />` |
+| itunes:explicit | Indicates whether your podcast contains explicit material. The two usable values are "yes" and "clean" | explicit |
+| itunes:complete | Can be included and populated with "yes" to indicate that a podcast has been completed and no further episodes will be posted. | yes |
+| itunes:new-feed-url | Allows you to change the URL where the RSS podcast feed is located. After adding the tag to your old feed, you should maintain the old feed for 48 hrs before retiring it. | `<itunes:new-feed-url> http:// newlocation.com/ example.rss </itunes:new-feed-url>` |
+| itunes:owner | Information for the owner of the podcast, to be used for administrative communications. | `<itunes:owner> <itunes:name> Charles Max Wood </itunes:name> <itunes:email> chuck@devchat.tv </itunes:email> </itunes:owner>` |
+| itunes:subtitle | Displayed in the Description column in iTunes. Choose one that is only a few words long. | Your Prototype for Great Code |
+| itunes:summary | Shown on the iTunes Store page for the podcast, and in a separate window if the information icon in the Description column is clicked. Can be up to 4000 characters. | `<itunes:summary> <![CDATA[Weekly podcast discussion about Javascript on the front and back ends. Also discuss programming practices, coding environments, and the communities related to the technology.]]> </itunes:summary>` |
+
+##Item
+###RSS 2.0 Item Elements
+All item elements are optional, but at least one of title or description must be present 
+
+| Element | Description | Example |
+|---------|-------------|---------|
+| title | The title of the item. | Venice Film Festival Tries to Quit Sinking |
+| link | The URL of the item. | http://nytimes.com/2004/12/07FEST.html |
+| description | The item synopsis. **Show notes often go here.** | Some of the most heated chatter at the Venice Film Festival this week was about the way that the arrival of the stars at the Palazzo del Cinema was being staged. |
+| author | Email address of the author of the item. |  |
+| category | Includes the item in one or more categories. |  | 
+| comments | URL of a page for comments relating to the item. | http:// www.myblog.org/ cgi-local/mt/ mt-comments.cgi? entry_id=290 |
+| enclosure | Describes a media object that is attached to the item. It has three required attributes. url says where the enclosure is located, length says how big it is in bytes, and type says what its type is, a standard MIME type. | `<enclosure url="http:// www.scripting.com/mp3s/ weatherReportSuite.mp3" length="12216320" type="audio/mpeg" />` | 
+| guid | A string that uniquely identifies the item. | `<guid isPermalink="false"> 393e70df-f782-46a9-a7ea-050eda7dae4b </guid>` |
+| pubDate | Indicates when the item was published. | Sun, 19 May 2002 15:21:36 GMT |
+| source | The RSS channel that the item came from. It has one required attribute, url, which links to the XML version of the source. | `<source url="http:// www.tomalak.org/ links2.xml"> Tomalak's Realm </source>` | 
+
+For `enclosure`, the following `type` values should be used:
+
+File Type | MIME Type
+----------|----------
+MP3 | audio/mpeg
+M4A | audio/x-m4a
+MP4 | video/mp4
+M4V | video/x-m4v
+MOV | video/quicktime
+PDF | application/pdf
+EPUB | document/x-epub
+
+###iTunes Item Elements
+iTunes recommends that certain additional elements be included in the feed under the `itunes` namespace:
+
+| Element | Description | Example |
+|---------|-------------|---------|
 | itunes:author | Populates the "Artist" column in iTunes. If not present, Artist defaults to \<author\> and then \<managingEditor\> |  |
 | itunes:block | If this tag is present and populated with the "yes" value, then the podcast or episode will not appear in iTunes |  |
-| itunes:category | Used to specify browsing category. You must also define a subcategory if one is available within your category. |  |
 | itunes:image | Points to the artwork for your podcast, via the URL specified in the \<a href\> attribute. |  |
-| itunes:duration | Shown in the Time column in List View on iTunes. Can be provided as a single number in seconds, or formatted as HH:MM:SS, H:MM:SS, MM:SS, or M:SS. |  |
-| itunes:explicit | Indicates whether your podcast contains explicit material. The two usable values are "yes" and "clean" |  |
-| itunes:isClosedCaptioned | Should be used with a "yes" value for a video podcast episode with embedded closed captioning |  |
-| itunes:order | Can be used to override the default ordering of episodes on iTunes. Smaller order numbers come first, and pubDate will be used to sort in case of conflict. | "1" |
-| itunes:complete | Can be included and populated with "yes" to indicate that a podcast has been completed and no further episodes will be posted. |  |
-| itunes:new-feed-url | Allows you to change the URL where the RSS podcast feed is located. After adding the tag to your old feed, you should maintain the old feed for 48 hrs before retiring it. | `<itunes:new-feed-url> http:// newlocation.com/ example.rss </itunes:new-feed-url>` |
-| itunes:owner | Information for the owner of the podcast, to be used for administrative communications. |  |
+| itunes:duration | Shown in the Time column in List View on iTunes. Can be provided as a single number in seconds, or formatted as HH:MM:SS, H:MM:SS, MM:SS, or M:SS. | `<itunes:duration> 47:25 </itunes:duration>` |
+| itunes:explicit | Indicates whether your podcast contains explicit material. The two usable values are "yes" and "clean" | clean |
+| itunes:isClosedCaptioned | Should be used with a "yes" value for a video podcast episode with embedded closed captioning | yes |
+| itunes:order | Can be used to override the default ordering of episodes on iTunes. Smaller order numbers come first, and pubDate will be used to sort in case of conflict. | 1 |
 | itunes:subtitle | Displayed in the Description column in iTunes. Choose one that is only a few words long. |  |
-| itunes:summary | Shown on the iTunes Store page for the podcast, and in a separate window if the information icon in the Description column is clicked. Can be up to 4000 characters. |  |
-
+| itunes:summary | Shown on the iTunes Store page for the podcast, and in a separate window if the information icon in the Description column is clicked. Can be up to 4000 characters. Show notes can go here. |  |
