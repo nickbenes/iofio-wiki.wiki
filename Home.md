@@ -2,7 +2,7 @@ Welcome to the iofio wiki! Please check out the following:
 
 ### Services
 - [Git and GitHub](Git-and-GitHub)
-- [AWS](../AWS)
+- [AWS](AWS)
 
 ### APIs
 - [iTunes Podcast Search](iTunes-Podcast-Search)
