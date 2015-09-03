@@ -1,11 +1,13 @@
 Welcome to the iofio wiki! Please check out the following:
 
 ### Services
-- [Git and GitHub]()
-- [AWS]()
+- [Git and GitHub](Git-and-GitHub)
+- [AWS](../AWS)
 
 ### APIs
-- 
+- [iTunes Podcast Search](iTunes-Podcast-Search)
+- [iTunes Categories](iTunes-Categories)
 
 ### Data formats
-- 
+- [RSS Schema](RSS-Schema)
+- [iTunes Search Results](Description-of-iTunes-Search-Results)
